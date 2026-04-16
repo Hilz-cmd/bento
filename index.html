@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilary | Bento Box Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Core Backgrounds */
+            --bg-color: #0b0d14;
+            --card-bg: #11141e;
+            --card-bg-hover: #151926;
+            
+            /* Text Colors */
+            --text-heading: #ffffff;
+            --text-body: #94a3b8;
+            --text-primary: #38bdf8;
+            
+            /* Accents */
+            --gradient-1: #c084fc; /* purple */
+            --gradient-2: #38bdf8; /* light blue */
+            --gradient-3: #2dd4bf; /* teal */
+            
+            /* Layout & Spacing */
+            --gap: 20px;
+            --border-radius: 32px;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            /* Typography */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-body);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Aurora Background --- */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+
+        .aurora {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: moveAurora 20s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        .aurora-1 {
+            background: var(--gradient-1);
+            top: -20%; left: -10%;
+        }
+
+        .aurora-2 {
+            background: var(--gradient-2);
+            bottom: -20%; right: -10%;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveAurora {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 100px) scale(1.1); }
+            100% { transform: translate(-50px, -50px) scale(0.9); }
+        }
+
+        /* --- Navbar --- */
+        .header {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 90%;
+            max-width: 800px;
+            background: rgba(17, 20, 30, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-heading);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-button {
+            background: #fff;
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .nav-button:hover {
+            background: var(--gradient-2);
+            color: #fff;
+        }
+
+        /* --- Layout & Bento Grid --- */
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 130px 20px 80px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(150px, auto);
+            gap: var(--gap);
+        }
+
+        .bento-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .bento-item:hover {
+            background: var(--card-bg-hover);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Span rules for Bento Grid Desktop */
+        .span-2-col { grid-column: span 2; }
+        .span-3-col { grid-column: span 3; }
+        .span-4-col { grid-column: span 4; }
+        .span-2-row { grid-row: span 2; }
+
+        /* Typography Utilities */
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-2), var(--gradient-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* --- Specific Elements --- */
+        
+        /* Hero Intro */
+        .hero-intro h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .hero-intro p {
+            font-size: 1.1rem;
+            max-width: 90%;
+            margin-bottom: 30px;
+        }
+        
+        .btn-hire {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-2), var(--gradient-1));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            width: fit-content;
+            transition: transform 0.2s;
+        }
+        .btn-hire:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Image */
+        .hero-image {
+            padding: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        /* Profile Mini / Socials */
+        .socials {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            transition: var(--transition);
+        }
+        .social-link:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* Feature Items */
+        .feature-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        /* Portfolio Items */
+        .portfolio-card {
+            padding: 25px;
+            justify-content: space-between;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-card:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-info h3 {
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+        
+        .portfolio-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Stats Blocks */
+        .stat-block {
+            text-align: center;
+            padding: 30px;
+        }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        /* Resume Info */
+        .resume-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .resume-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .rs-company {
+            font-family: var(--font-display);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .rs-year {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        /* Contact Form */
+        .form-input {
+            width: 100%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 16px;
+            color: #fff;
+            font-family: var(--font-body);
+            margin-bottom: 15px;
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: var(--text-primary);
+            background: rgba(56, 189, 248, 0.05);
+        }
+        .form-btn {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .form-btn:hover {
+            background: var(--gradient-2);
+            color: #fff;
+        }
+        
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 2.5rem;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        /* Responsive Mobile Menu */
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.85rem;
+            grid-column: 1 / -1;
+            padding: 40px 0;
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .span-3-col { grid-column: span 2; }
+            .span-4-col { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                width: 95%;
+                padding: 12px 20px;
+            }
+            .nav-links {
+                display: none; /* simple hidden on mobile for purity of the showcase */
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-button {
+                display: none;
+            }
+            
+            .wrapper {
+                padding-top: 100px;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .span-2-col, .span-3-col, .span-4-col { 
+                grid-column: span 1; 
+            }
+            .span-2-row { 
+                grid-row: span 1; 
+            }
+            .hero-intro h1 {
+                font-size: 2.5rem;
+            }
+            .hero-image {
+                height: 350px;
+            }
+            .bento-item {
+                padding: 30px;
+            }
+            .stat-block {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">HILARY</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#resume">Career</a></li>
+        </ul>
+        <a href="#contact" class="nav-button">Contact Me</a>
+        <button class="hamburger"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="wrapper">
+        <div class="bento-grid">
+            
+            <!-- Hero Card -->
+            <div id="about" class="bento-item hero-intro span-2-col span-2-row">
+                <span class="label">Tech Entrepreneur</span>
+                <h1>Hi, I'm <span class="gradient-text">Hilary Okeke</span>. <br> Building tomorrow.</h1>
+                <p>I am a visionary tech founder with a profound passion for innovation, scalable app architectures, and creating impactful solutions that disrupt established industries.</p>
+                <a href="#contact" class="btn-hire">Start a project</a>
+            </div>
+
+            <!-- Image Card -->
+            <div class="bento-item hero-image span-1-col span-2-row" style="background: linear-gradient(to top, rgba(56, 189, 248, 0.1), transparent);">
+                <img src="mainpicture.png" alt="Hilary Okeke" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop'">
+            </div>
+
+            <!-- Mini Highlight -->
+            <div class="bento-item span-1-col">
+                <span class="label">Location</span>
+                <h3 style="font-size: 1.5rem; margin-bottom: 5px;">Based in Nigeria</h3>
+                <p>Available worldwide.</p>
+            </div>
+
+            <!-- Socials -->
+            <div class="bento-item span-1-col" style="padding: 20px;">
+                <span class="label" style="margin-left: 10px;">Connect</span>
+                <div class="socials">
+                    <a href="https://x.com/hilarintium" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=100074414746635" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/+2349023267277" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <h2 id="features" class="section-title">What I do</h2>
+
+            <!-- Feature 1 -->
+            <div class="bento-item feature-item span-2-col">
+                <div class="feature-icon-box"><i class="fas fa-rocket"></i></div>
+                <h3>Tech Founder</h3>
+                <p>Leading the strategic development of innovative technology solutions, driving both product vision and corporate growth globally.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bento-item feature-item span-1-col">
+                <div class="feature-icon-box"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Mobile Dev</h3>
+                <p>Leveraging Flutter and Dart for cross-platform excellence.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bento-item feature-item span-1-col">
+                <div class="feature-icon-box"><i class="fas fa-arrow-trend-up"></i></div>
+                <h3>Investor</h3>
+                <p>Funding sustainable architectures and emerging startups.</p>
+            </div>
+
+            <h2 id="work" class="section-title">Selected Works</h2>
+
+            <!-- Work 1 -->
+            <div class="bento-item portfolio-card span-2-col">
+                <div class="portfolio-img">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=500" alt="ZikHub">
+                </div>
+                <div class="portfolio-info">
+                    <span class="label">E-Commerce</span>
+                    <h3>ZikHub Student Platform</h3>
+                    <div class="portfolio-meta">
+                        <span>App Development</span>
+                        <span><i class="fas fa-heart" style="color: var(--text-primary);"></i> 9.1k</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work 2 -->
+            <div class="bento-item portfolio-card span-1-col">
+                <div class="portfolio-img" style="height: 150px;">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=500" alt="Dashboard">
+                </div>
+                <div class="portfolio-info">
+                    <span class="label">SaaS</span>
+                    <h3 style="font-size: 1.2rem;">Analytics 2.0</h3>
+                </div>
+            </div>
+
+            <!-- Work 3 -->
+            <div class="bento-item portfolio-card span-1-col">
+                <div class="portfolio-img" style="height: 150px;">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=500" alt="Web Design">
+                </div>
+                <div class="portfolio-info">
+                    <span class="label">Web</span>
+                    <h3 style="font-size: 1.2rem;">Premium UI</h3>
+                </div>
+            </div>
+            
+            <h2 id="resume" class="section-title">Career track record</h2>
+
+            <!-- Resume / Track Record -->
+            <div class="bento-item span-2-col">
+                <span class="label">Experience</span>
+                <h3 style="font-size: 2rem; margin-bottom: 25px;">Professional Journey</h3>
+                
+                <div class="resume-row">
+                    <div>
+                        <div class="rs-company">TooGood Inc.</div>
+                        <div style="color: var(--text-body);">Co-founder</div>
+                    </div>
+                    <div class="rs-year">2023 - Pres</div>
+                </div>
+                <div class="resume-row">
+                    <div>
+                        <div class="rs-company">ZikHub</div>
+                        <div style="color: var(--text-body);">Co-founder & President</div>
+                    </div>
+                    <div class="rs-year">2023 - Pres</div>
+                </div>
+                <div class="resume-row">
+                    <div>
+                        <div class="rs-company">Tech Startups</div>
+                        <div style="color: var(--text-body);">UI Developer & Programmer</div>
+                    </div>
+                    <div class="rs-year">2022 - 2026</div>
+                </div>
+                <div class="resume-row">
+                    <div>
+                        <div class="rs-company">Self-employed</div>
+                        <div style="color: var(--text-body);">Graphic Designer</div>
+                    </div>
+                    <div class="rs-year">2020 - 2025</div>
+                </div>
+            </div>
+
+            <!-- Trust / Stats blocks -->
+            <div class="bento-item stat-block span-1-col">
+                <div class="stat-num">5+</div>
+                <div class="label" style="font-size: 0.8rem;">Years Expr.</div>
+            </div>
+
+            <div class="bento-item stat-block span-1-col">
+                <div class="stat-num">30+</div>
+                <div class="label" style="font-size: 0.8rem;">Projects</div>
+            </div>
+
+            <h2 id="contact" class="section-title">Let's talk</h2>
+
+            <!-- Contact Box -->
+            <div class="bento-item span-2-col">
+                <h3 style="font-size: 2.2rem; margin-bottom: 10px;">Got a project?</h3>
+                <p style="margin-bottom: 30px;">I am available for freelance work and strategic technical collaborations. Let's create something incredible.</p>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="display: flex; gap: 15px; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 16px;">
+                        <i class="fas fa-envelope" style="color: var(--text-primary); font-size: 1.5rem;"></i>
+                        <div>
+                            <span class="label" style="margin: 0; font-size: 0.65rem;">Email</span>
+                            <div style="color: #fff; font-weight: 500;">hilaryokeke15@gmail.com</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 16px;">
+                        <i class="fas fa-phone-alt" style="color: var(--gradient-1); font-size: 1.5rem;"></i>
+                        <div>
+                            <span class="label" style="margin: 0; font-size: 0.65rem;">Phone</span>
+                            <div style="color: #fff; font-weight: 500;">+234 802 326 7277</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bento-item span-2-col">
+                <form onsubmit="event.preventDefault(); alert('Message Sent!'); this.reset();">
+                    <input type="text" class="form-input" placeholder="Your Name" required>
+                    <input type="email" class="form-input" placeholder="Email Address" required>
+                    <textarea class="form-input" rows="4" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="form-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                &copy; 2026 Hilary Okeke (TooGoodInc). All rights reserved. Built with Bento UI constraints.
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Simple script for handling the responsive navigation
+        const hamburger = document.querySelector('.hamburger');
+        hamburger.addEventListener('click', () => {
+            alert('Mobile navigation triggered!'); // Placeholder for actual nav menu
+        });
+    </script>
+</body>
+</html>
