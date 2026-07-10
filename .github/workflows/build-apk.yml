@@ -1,0 +1,19 @@
+name: Build APK from HTML
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Convert to APK
+      uses: darkshredder/web-to-app-action@main
+      with:
+          build-folder-path: "."  # Your HTML is in the root folder
+          app-name: "MyPortfolio"  # Name of your app
+          output-folder-path: "my-apks"
+    - name: Upload APK
+      uses: actions/upload-artifact@v2
+      with:
+        name: my-app-apk
+        path: my-apks/
