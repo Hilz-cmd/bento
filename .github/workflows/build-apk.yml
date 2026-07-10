@@ -13,7 +13,7 @@ jobs:
         node-version: '18'
     
     - name: Install PWABuilder
-      run: npm install -g @pwa/pwabuilder
+      run: npm install -g @pwabuilder/pwabuilder
     
     - name: Build APK
       run: pwabuilder build --platform android --package-name com.your.portfolio
